@@ -1,0 +1,53 @@
+.card.text-center {
+    border:none;
+}
+/* .tester > img:hover {
+    width: 1500px;
+    height: 1500px;
+  } */
+
+  .bg-full {
+    position: relative;
+  }
+  
+  .bg-full:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX( -50%);
+    height: 100%;
+    width: 100vw;
+    background: #4e8fb5;
+    color:white;
+  }
+  
+  .det {
+    position: relative;
+  }
+  
+  .det:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX( -50%);
+    height: 100%;
+    width: 100vw;
+    background: #c2e0f2;
+  }
+
+
+  .rev {
+    position: relative;
+  }
+  
+  .rev:before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX( -50%);
+    height: 100%;
+    width: 100vw;
+    background: #c2e0f2;
+  }

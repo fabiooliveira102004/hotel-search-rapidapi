@@ -1,0 +1,341 @@
+<router-outlet></router-outlet>
+<!--
+<button type="submit"class="btn btn-primary" routerLink="/hotels-details" target="_blank">Hotel detalhes</button>
+<button type="submit"class="btn btn-primary" routerLink="/rapidapi">RapidAPI</button>
+<input type="date" id="check-in" placeholder="Check-in" />
+<input type="date" id="check-out" placeholder="Check-out" />
+<input type="text" placeholder="Search.." />
+<label for="hotel-select">Número de adultos:</label>
+<select name="hotel" id="hotel-select">
+  <option value="1">1</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+  <option value="6">6</option>
+  <option value="7">7</option>
+  <option value="8">8</option>
+  <option value="9">9</option>
+  <option value="10">10+</option>
+</select> -->
+
+<head>
+  <title>Font Awesome Icons</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://kit.fontawesome.com/785e79f5bb.js" crossorigin="anonymous"></script>
+  <!--Get your own code at fontawesome.com-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  </head>
+<div style="background-color: #4e8fb5;">
+<div class="container" >
+  <br>
+  <div class="row">
+    <div class="col-sm-12">
+      <button type="button" class="btn btn-primary btn-lg" routerLink="/search-hotel" style="background-color: #2F7FAD; color: white; border-color: #2F7FAD; padding-left:60px;padding-right: 60px; padding-top: 20px;padding-bottom: 20px;margin: 2px;">Voltar para Pesquisar</button>
+      <button type="button" class="btn btn-primary btn-lg" style="background-color: white; color: #2F7FAD; border-color: white; padding-left:50px;padding-right: 50px; padding-top: 20px;padding-bottom: 20px;margin: 2px;" (click)="onClickDetails()">Detalhes</button>
+      <button type="button" class="btn btn-primary btn-lg" style="background-color: white; color: #2F7FAD; border-color: white; padding-left:50px;padding-right: 50px; padding-top: 20px;padding-bottom: 20px;margin: 2px;" (click)="onClickPhotos()">Fotos</button>
+      <button type="button" class="btn btn-primary btn-lg" style="background-color: white; color: #2F7FAD; border-color: white; padding-left:50px;padding-right: 50px; padding-top: 20px;padding-bottom: 20px;margin: 2px;" (click)="onClickFacilities()">Comodidades</button>
+      <button type="button" class="btn btn-primary btn-lg" style="background-color: white; color: #2F7FAD; border-color: white; padding-left:50px;padding-right: 50px; padding-top: 20px;padding-bottom: 20px;margin: 2px;" (click)="onClickReviews()">Comentários</button>
+      <button type="button" class="btn btn-primary btn-lg" style="background-color: white; color: #2F7FAD; border-color: white; padding-left:50px;padding-right: 50px; padding-top: 20px;padding-bottom: 20px;margin: 2px;"><a role="button" href="{{details.url}}">Booking</a></button>
+      <br>
+    <br>
+    
+    </div>
+
+    
+
+</div>  
+</div>
+
+</div>
+
+<div class="container">
+  <br>
+  <br>
+  <!-- <div class="row"> 
+    <div class="col-sm-6" style="background-color: #C0C1C3;">
+      <h1>Detalhes</h1>
+      <br>
+      <h5 class="card-title">{{details.name | uppercase}}</h5>
+      <img class="photo" [src]="photos[0].url_max" style="width: 100%;">
+      
+      <br>
+    </div>
+    <div class="row">
+    <div class="col-3" style="width: 100%;float: left;margin: 0;padding: 0;position: relative;" *ngFor="let photo of photos">
+      <img class="photo" style="width: 150px;" [src]="photo.url_1440">
+    </div>
+  </div>
+    <div class="col-sm-5" style="background-color: #C0C1C3;">
+
+      <p class="card-text">Morada: {{details.address}}</p>
+      <p class="card-text">Código Postal: {{details.zip}}</p>
+      <p class="card-text">Cidade: {{details.city}}</p>
+      <p class="card-text">Classificação: {{details.class}} <i class="bi bi-star-fill"></i></p>
+      <p class="card-text">Pontuação: {{details.review_score}}</p>
+      <p class="card-text">Pontuação Textual: {{details.review_score_word}}</p>
+    </div>
+</div> -->    
+
+
+    <div class="row"> 
+
+
+<div class="card text-center" id="details">
+   <h1>Detalhes</h1> 
+  <div class="card-body" >
+    <h5 class="card-title" style="letter-spacing: 2px; word-spacing: 8px;font-size: 50px;padding: 15px;">{{details.name }}</h5>
+    <br>
+    <img class="img-rounded" [src]="photos[0].url_max" style="width: 100%;">
+    <br>
+    <br>
+      
+  </div>
+</div>
+<div class="card text-center" id="photos">
+  
+  <div class="row">
+  
+    <div class="col-2" *ngFor="let photo of photos">
+      <div class="tester">
+      <img class="teste" style="width: 150px;" [src]="photo.url_1440">
+    </div>
+    <br>
+  <br>
+  </div>
+  <br>
+  <br>
+  
+  </div> 
+
+</div>
+
+</div>
+
+<div class="det">
+<div class="card text-center" style="background: #c2e0f2;">
+
+  <br>
+  <br>
+      <h3 style="letter-spacing: 2px; word-spacing: 8px;font-size: 25px;padding: 15px;">Morada: {{details.address}}</h3>
+      <h3 style=" letter-spacing: 2px; word-spacing: 8px;font-size: 25px;padding: 15px;">Código Postal: {{details.zip}}</h3>
+      <h3 style="letter-spacing: 2px; word-spacing: 8px;font-size: 25px;padding: 15px;">Cidade: {{details.city}}</h3>
+      <h3 style="letter-spacing: 2px; word-spacing: 8px;font-size: 25px;padding: 15px;">Classificação: {{details.class}}<i class="bi bi-star-fill"></i></h3>
+      <h3 style="letter-spacing: 2px; word-spacing: 8px;font-size: 25px;padding: 15px;">Pontuação: {{details.review_score}}</h3>
+      <h3 style="letter-spacing: 2px; word-spacing: 8px;font-size: 25px;padding: 15px;">Pontuação Textual: {{details.review_score_word}}</h3>
+
+      <br>
+  <br>
+</div>
+</div>
+
+<div class="container bg-full">
+<div class="card text-center" id="facilities" style="background-color: #4e8fb5;">
+  <br>
+  <br>
+    <h1 style="color:white;">Comodidades</h1>
+  <br>
+  <div class="row">
+    <div class="col-1" *ngFor="let facilitie of facilities">
+  <!-- <div class="card-body" *ngFor="let facilitie of facilities"> -->
+     <i class="bi bi-check-circle-fill" style="font-size: 30px;"></i> <p style="color: white;font-size: 15px;">{{facilitie.facility_name}} </p>
+  <!-- </div> -->
+</div>
+</div>
+
+</div>
+
+</div>
+<div class="det">
+  <div class="card text-center" style="background: #c2e0f2;" id="reviews">
+  <br>
+  <br>
+  <h1 style="color:#2F7FAD;">Comentários</h1>
+  <br>
+<figure class="text-center" *ngFor="let review of reviews">
+  <blockquote class="blockquote">
+    <p>{{review.title}}</p>
+  </blockquote>
+  <figcaption class="blockquote-footer">
+     {{review.author.name}} <!--<cite title="Source Title">Source Title</cite> -->
+  </figcaption>
+</figure>
+</div>
+<!-- <div class="container rev" id="reviews"> -->
+
+<!-- </div> -->
+<!-- <div class="det">
+  <div class="card text-center"  style="background: #c2e0f2;">
+    <br>
+    <br>
+    <h1>Comentários</h1>
+    <br>
+    <br>
+  <div class="card-body" >
+    
+<section>
+
+  <div class="row text-center">
+    <div class="col-md-4 mb-5 mb-md-0" *ngFor="let review of reviews">
+      <div class="d-flex justify-content-center mb-4">
+        <div class="rounded-circle shadow-1-strong" width="150" height="150"><h1><i class="bi bi-person-circle" style="font-size: 100px;"></i></h1></div>
+      </div>
+      <h5 class="mb-3">{{review.author.name}}</h5>
+      <h6 class="mb-3" style="color:#2F7FAD;font-weight:bold;font-size: 23px;">{{review.title}}</h6>
+      <p class="px-xl-3">
+        <i class="fas fa-quote-left pe-2"></i>
+        <p style="color:#2F7FAD;font-size: 20px;">Vantages:</p>{{review.pros}}
+          
+      
+      <p class="px-xl-3">
+        <i class="fas fa-quote-left pe-2"></i>
+        <p style="color:#2F7FAD;font-size: 20px;">Disadvantages:</p>{{review.cons}}
+        <br>
+        <br>
+      
+      <ul class="list-unstyled d-flex justify-content-center mb-0">
+        <li>
+          <i class="fas fa-star fa-sm text-warning"></i>
+        </li>
+        <li>
+          <i class="fas fa-star fa-sm text-warning"></i>
+        </li>
+        <li>
+          <i class="fas fa-star fa-sm text-warning"></i>
+        </li>
+        <li>
+          <i class="fas fa-star fa-sm text-warning"></i>
+        </li>
+        <li>
+          <i class="fas fa-star-half-alt fa-sm text-warning"></i>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+       
+  </div>
+</div>-->
+
+
+<!-- 
+<div class="card text-center">
+  <div class="card-header">
+    Photos
+  </div>
+  <div class="card-body" >
+    <div class="col-md-3" *ngFor="let photo of photos">
+    <img class="photo" [src]="photo.url_square60">
+    </div>
+  </div>
+
+</div> -->
+
+
+
+<!-- <div class="card text-center">
+  <div class="card-header">
+    Reviews
+  </div>
+  <div class="card-body" *ngFor="let review of reviews">
+    <h5 class="card-title"><i class="bi bi-person-circle"></i> {{review.author.name}} - {{review.title}}</h5>
+    <br>
+    <p>Benefits: {{review.pros}}</p>
+    <p>Disadvantages: {{review.cons}}</p>
+      
+  </div>
+</div> -->
+
+
+
+
+
+<!-- </div> -->
+</div>
+
+
+
+
+<!-- <section class="card2"> -->
+  <!--
+  <pre>{{hotel|json}}</pre>
+  -->
+<!-- <div class="container">
+  <h1>Detalhes</h1>
+  <div class="row">
+   <div *ngIf="">
+    <img class="photo" [src]="details.main_photo_url" style="height:500px;width: 500px;">
+    <br>
+      <h5>{{ details.name | uppercase }}</h5>
+      <p>Morada: {{details.address}}</p>
+      <p>Código Postal: {{details.zip}}</p>
+      <p>Cidade: {{details.city}}</p>
+      <p>Classificação: {{details.class}}</p>
+      <p>Pontuação: {{details.review_score}}</p>
+      <p>Pontuação Textual: {{details.review_score_word}}</p>
+    </div>
+  </div>
+</div> -->
+
+
+
+
+<!-- <div class="container">
+  <h1>Facilities</h1>
+  <div class="row">
+   <div *ngFor="let facilitie of facilities">
+      <p><i class="fa-solid fa-check"></i>{{facilitie.facility_name}}</p>
+      <p>Facilitie: {{facilitie.facilitytype_name}}</p>
+    </div>
+  </div>
+</div> -->
+
+
+
+<!-- <div class="container">
+  <h1>Reviews</h1>
+  <div class="row">
+   <div > -->
+    <!-- <p>{{review.author.avatar}}</p> -->
+    <!-- <img class="photo" [src]="review.avatar"> -->
+    <!-- <p>{{review.author.name}}</p>
+    <p><i class="fa-solid fa-check"></i>Desvantagens: {{review.cons}}</p>
+      <p>Vantagens: {{review.pros}}</p>
+      <i class="fa-solid fa-check"></i>
+    </div>
+  </div>
+</div> -->
+
+<!-- <div class="container">
+  <h1>Fotos</h1>
+  <div class="row">
+   <div class= "col-md-3"*ngFor="let photo of photos">
+    <img class="photo" [src]="photo.url_square60">
+    </div>
+  </div>
+</div> -->
+
+
+
+
+<!--
+  <div class="panel-body">
+    <div class="photo">
+      <img [src]="hotel.max_photo_url" />
+     </div>
+    <div class="product-info">
+          <h2>{{ hotel.hotel_name | uppercase }}</h2>
+          {{ hotel.description_translations }}
+          {{hotel.hotel_id}}
+          {{hotel.location}}
+          {{hotel.data}}
+          {{hotels-details}}
+          {{hotels.details}}
+    </div>
+  </div>
+  
+-->
+<!-- </section> -->
+
+
+<router-outlet></router-outlet>

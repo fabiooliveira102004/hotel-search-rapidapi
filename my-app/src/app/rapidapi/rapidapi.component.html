@@ -1,0 +1,112 @@
+
+<div class="container">
+
+  <div class="row">
+
+<form class="form-inline" action="getData()" *ngFor="let search of search">
+
+  <div class="form-group mx-sm-3 mb-2">
+    <label for="checkin_date" class="sr-only">Check-in</label>
+    <input type="date" class="form-control" id="checkin_date" placeholder="checkin_date">
+  </div>
+  <div class="form-group mx-sm-3 mb-2">
+    <label for="checkout_date" class="sr-only">Check-out</label>
+    <input type="date" class="form-control" id="checkout_date" placeholder="checkout_date">
+  </div>
+  <div class="form-group mx-sm-3 mb-2">
+    <label for="adults_number" class="sr-only">Adults Number</label>
+    <select name="adults_number" id="adults_number">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+      <option value="10">10+</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary mb-2">Pesquisar</button>
+</form>
+</div>
+</div>
+
+
+
+
+<button type="submit" class="btn btn-primary" routerLink="/hotels-details" target="_blank">Hotel detalhes</button>
+<button type="submit"class="btn btn-primary" routerLink="/rapidapi">RapidAPI</button>
+
+<button type="submit"class="btn btn-primary" routerLink="/search-hotel">search</button>
+
+<input type="date" id="check-in" placeholder="Check-in" />
+<input type="date" id="check-out" placeholder="Check-out" />
+<input type="text" placeholder="Search.." />
+<label for="hotel-select">Número de adultos:</label>
+<select name="hotel" id="hotel-select">
+  <option value="1">1</option>
+  <option value="2">2</option>
+  <option value="3">3</option>
+  <option value="4">4</option>
+  <option value="5">5</option>
+  <option value="6">6</option>
+  <option value="7">7</option>
+  <option value="8">8</option>
+  <option value="9">9</option>
+  <option value="10">10+</option>
+</select>
+
+<section class="card2" >
+  <!--
+  <pre>{{hotel|json}}</pre>
+  -->
+<div class="container">
+  <div class="row">
+  <div class="col-sm-4" style="width: 18rem;" *ngFor="let hotel of hotels">
+    <div class="card">
+    <img class="card-img-top" [src]="hotel.max_1440_photo_url" alt="Card image cap">
+    <div class="card-body">
+      <h5 class="card-title">{{ hotel.hotel_name | uppercase }}</h5>
+      <p>Classificação: {{hotel.class}}</p>
+      <p>Morada: {{hotel.address}}</p>
+      <p>Pontuação: {{hotel.review_score}}</p>
+      <p>Custo total da Reserva: {{hotel.price_breakdown.all_inclusive_price}}€</p>
+      <p>Custo por noite: {{hotel.composite_price_breakdown.product_price_breakdowns[0].gross_amount_per_night.value | number : '1.2-2'}}€ por noite</p>
+      
+      <!--<a href="https://www.booking.com/hotel/cz/{{hotel.hotel_name}}">Acesso informação detalhada</a>-->
+      <a href="#" class="btn btn-primary" routerLink="/hotels-details/{{hotel.hotel_id}}">Ver Detalhes</a>
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+<!--
+  <div class="panel-body">
+    <div class="photo">
+      <img [src]="hotel.max_photo_url" />
+     </div>
+    <div class="product-info">
+      
+  
+          <h2>{{ hotel.hotel_name | uppercase }}</h2>
+          {{ hotel.description_translations }}
+          {{hotel.hotel_id}}
+          {{hotel.location}}
+          {{hotel.data}}
+          {{hotels-details}}
+          {{hotels.details}}
+          
+    
+    </div>
+  </div>
+  
+-->
+</section>
+
+<pre>
+  {{data | json}}
+</pre>
+
+
